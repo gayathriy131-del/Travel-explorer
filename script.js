@@ -1,46 +1,43 @@
-function registerStudent(event) {
-    event.preventDefault();
+function filterPlaces(category) {
+    let cards = document.querySelectorAll(".card");
 
-    let name = document.getElementById("name").value;
-    let roll = document.getElementById("roll").value;
-    let email = document.getElementById("email").value;
-    let department = document.getElementById("department").value;
+    cards.forEach(function(card) {
+        if (category === "All" ||
+            card.dataset.category === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
 
-    sessionStorage.setItem("name", name);
-    sessionStorage.setItem("roll", roll);
-    sessionStorage.setItem("email", email);
-    sessionStorage.setItem("department", department);
-
-    window.location.href = "quiz.html";
+    searchPlaces();
 }
 
-function submitQuiz(event) {
-    event.preventDefault();
+let searchInput = document.getElementById("searchInput");
 
-    let score = 0;
+searchInput.addEventListener("input", searchPlaces);
 
-    for (let i = 1; i <= 5; i++) {
-        let answer = document.querySelector(
-            'input[name="q' + i + '"]:checked'
-        );
+function searchPlaces() {
+    let value = searchInput.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+    let count = 0;
 
-        score += Number(answer.value);
-    }
+    cards.forEach(function(card) {
+        let name = card.querySelector("h3").textContent.toLowerCase();
+        let visible = card.style.display !== "none";
 
-    sessionStorage.setItem("score", score);
+        if (name.includes(value) && visible) {
+            card.style.display = "block";
+            count++;
+        } else {
+            card.style.display = "none";
+        }
+    });
 
-    window.location.href = "thankyou.html";
+    document.getElementById("noResults").hidden = count !== 0;
 }
 
-// Display student name and result
-if (window.location.pathname.endsWith("thankyou.html")) {
-
-    let name = sessionStorage.getItem("name");
-    let score = sessionStorage.getItem("score");
-
-    document.getElementById("studentName").innerHTML =
-        "Hello, " + name + "!";
-
-    document.getElementById("result").innerHTML =
-        "Your Score: " + score + " / 5";
+function showDetails(place) {
+    alert("Welcome to " + place +
+          "! Get ready to explore this amazing destination.");
 }
